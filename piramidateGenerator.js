@@ -10,10 +10,8 @@ function padRow(rowNum, rowCount) {
 // for (let i = 1; i <= count; i++) {
 //     rows.push(padRow(i) + "\n");
 // }
-let done = 0;
-while (done != count) {
-    done++;
-    rows.push(padRow(done, count) + "\n");
+while (rows.length < count) {
+    rows.push(padRow(rows.length + 1, count) + "\n");
 }
 let result = ""
 
