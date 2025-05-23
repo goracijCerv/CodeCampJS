@@ -23,3 +23,16 @@ function getGrade(score) {
         return "F";
     }
 }
+
+//Class average: average-goes-here. Your grade: grade-goes-here. You failed the course.
+function hasPassingGrade(score) {
+    return getGrade(score) !== "F";
+}
+
+
+
+function studentMsg(totalScores, studentScore) {
+    const msg = hasPassingGrade(studentScore) ? "You have pass the course." : "You failed the course."
+    return "Class average: " + getAverage(totalScores) + ". Your grade: " + getGrade(studentScore) + ". " + msg;
+}
+console.log(studentMsg([92, 88, 12, 77, 57, 100, 67, 38, 97, 89], 37));
