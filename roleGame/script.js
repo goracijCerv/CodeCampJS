@@ -17,13 +17,14 @@ const monsterStats = document.querySelector("#monsterStats");
 const monsterName = document.querySelector("#monsterName");
 const monsterHealthText = document.querySelector("#monsterHealth");
 
-//Opciones
+// Game data
 const weapons = [
     { name: 'stick', power: 5 },
     { name: 'dagger', power: 30 },
     { name: 'claw hammer', power: 50 },
     { name: 'sword', power: 100 }
 ];
+
 const monsters = [
     {
         name: "slime",
@@ -40,7 +41,8 @@ const monsters = [
         level: 20,
         health: 300
     }
-]
+];
+
 const locations = [
     {
         name: "town square",
@@ -92,21 +94,45 @@ const locations = [
     }
 ];
 
-//Inicializado de los bottones 
+// Enhanced visual feedback functions
+function addTextAnimation() {
+    text.classList.remove('text-update');
+    setTimeout(() => {
+        text.classList.add('text-update');
+    }, 10);
+}
+
+function highlightStat(statElement) {
+    statElement.parentElement.classList.remove('stat-highlight');
+    setTimeout(() => {
+        statElement.parentElement.classList.add('stat-highlight');
+    }, 50);
+}
+
+function updateStatWithAnimation(statElement, newValue) {
+    highlightStat(statElement);
+    statElement.innerText = newValue;
+}
+
+// Initialize buttons
 button1.onclick = goStore;
 button2.onclick = goCave;
 button3.onclick = fightDragon;
 
-//Funciones de las acciones
+// Game functions with enhanced visual feedback
 function update(location) {
     monsterStats.style.display = "none";
+    monsterStats.classList.remove('visible');
+
     button1.innerText = location["button text"][0];
     button2.innerText = location["button text"][1];
     button3.innerText = location["button text"][2];
     button1.onclick = location["button functions"][0];
     button2.onclick = location["button functions"][1];
     button3.onclick = location["button functions"][2];
+
     text.innerHTML = location.text;
+    addTextAnimation();
 }
 
 function goTown() {
@@ -125,42 +151,49 @@ function buyHealth() {
     if (gold >= 10) {
         gold -= 10;
         health += 10;
-        goldText.innerText = gold;
-        healthText.innerText = health;
+        updateStatWithAnimation(goldText, gold);
+        updateStatWithAnimation(healthText, health);
     } else {
         text.innerText = "You do not have enough gold to buy health.";
+        addTextAnimation();
     }
 }
 
 function buyWeapon() {
-    if (currentWeapon < weapons.length - 1) {
+    if (currentWeaponIndex < weapons.length - 1) {
         if (gold >= 30) {
             gold -= 30;
-            currentWeapon++;
-            goldText.innerText = gold;
-            let newWeapon = weapons[currentWeapon].name;
+            currentWeaponIndex++;
+            updateStatWithAnimation(goldText, gold);
+            let newWeapon = weapons[currentWeaponIndex].name;
             text.innerText = "You now have a " + newWeapon + ".";
             inventory.push(newWeapon);
             text.innerText += " In your inventory you have: " + inventory;
+            addTextAnimation();
         } else {
             text.innerText = "You do not have enough gold to buy a weapon.";
+            addTextAnimation();
         }
     } else {
         text.innerText = "You already have the most powerful weapon!";
         button2.innerText = "Sell weapon for 15 gold";
         button2.onclick = sellWeapon;
+        addTextAnimation();
     }
 }
 
 function sellWeapon() {
     if (inventory.length > 1) {
         gold += 15;
-        goldText.innerText = gold;
+        updateStatWithAnimation(goldText, gold);
         let currentWeapon = inventory.shift();
+        currentWeaponIndex--;
         text.innerText = "You sold a " + currentWeapon + ".";
         text.innerText += " In your inventory you have: " + inventory;
+        addTextAnimation();
     } else {
         text.innerText = "Don't sell your only weapon!";
+        addTextAnimation();
     }
 }
 
@@ -183,21 +216,28 @@ function goFight() {
     update(locations[3]);
     monsterHealth = monsters[fighting].health;
     monsterStats.style.display = "block";
+    setTimeout(() => {
+        monsterStats.classList.add('visible');
+    }, 100);
     monsterName.innerText = monsters[fighting].name;
     monsterHealthText.innerText = monsterHealth;
 }
 
 function attack() {
     text.innerText = "The " + monsters[fighting].name + " attacks.";
-    text.innerText += " You attack it with your " + weapons[currentWeapon].name + ".";
+    text.innerText += " You attack it with your " + weapons[currentWeaponIndex].name + ".";
+
     health -= getMonsterAttackValue(monsters[fighting].level);
     if (isMonsterHit()) {
-        monsterHealth -= weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
+        monsterHealth -= weapons[currentWeaponIndex].power + Math.floor(Math.random() * xp) + 1;
     } else {
         text.innerText += " You miss.";
     }
-    healthText.innerText = health;
-    monsterHealthText.innerText = monsterHealth;
+
+    updateStatWithAnimation(healthText, health);
+    updateStatWithAnimation(monsterHealthText, monsterHealth);
+    addTextAnimation();
+
     if (health <= 0) {
         lose();
     } else if (monsterHealth <= 0) {
@@ -207,15 +247,16 @@ function attack() {
             defeatMonster();
         }
     }
+
     if (Math.random() <= .1 && inventory.length !== 1) {
         text.innerText += " Your " + inventory.pop() + " breaks.";
-        currentWeapon--;
+        currentWeaponIndex--;
+        addTextAnimation();
     }
 }
 
 function getMonsterAttackValue(level) {
     const hit = (level * 5) - (Math.floor(Math.random() * xp));
-    console.log(hit);
     return hit > 0 ? hit : 0;
 }
 
@@ -225,13 +266,14 @@ function isMonsterHit() {
 
 function dodge() {
     text.innerText = "You dodge the attack from the " + monsters[fighting].name;
+    addTextAnimation();
 }
 
 function defeatMonster() {
     gold += Math.floor(monsters[fighting].level * 6.7);
     xp += monsters[fighting].level;
-    goldText.innerText = gold;
-    xpText.innerText = xp;
+    updateStatWithAnimation(goldText, gold);
+    updateStatWithAnimation(xpText, xp);
     update(locations[4]);
 }
 
@@ -247,11 +289,11 @@ function restart() {
     xp = 0;
     health = 100;
     gold = 50;
-    currentWeapon = 0;
+    currentWeaponIndex = 0;
     inventory = ["stick"];
-    goldText.innerText = gold;
-    healthText.innerText = health;
-    xpText.innerText = xp;
+    updateStatWithAnimation(goldText, gold);
+    updateStatWithAnimation(healthText, health);
+    updateStatWithAnimation(xpText, xp);
     goTown();
 }
 
@@ -279,13 +321,21 @@ function pick(guess) {
     if (numbers.includes(guess)) {
         text.innerText += "Right! You win 20 gold!";
         gold += 20;
-        goldText.innerText = gold;
+        updateStatWithAnimation(goldText, gold);
     } else {
         text.innerText += "Wrong! You lose 10 health!";
         health -= 10;
-        healthText.innerText = health;
+        updateStatWithAnimation(healthText, health);
         if (health <= 0) {
             lose();
         }
     }
+    addTextAnimation();
 }
+
+// Secret easter egg trigger
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp' && e.ctrlKey) {
+        easterEgg();
+    }
+});
