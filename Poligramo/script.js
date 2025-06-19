@@ -8,10 +8,10 @@ const checkPalindrome = input => {
         alert("Please input a value");
         return;
     }
-    resultText.removeChild();
+    resultText.replaceChildren();
 
     const cleanInput = input.replace(/\W/gi, "").toLowerCase();
-    const resultMsg = `${input} ` + cleanInput.reverse().join("") === cleanInput ? "is a palindrome." : "is not a palindrome."
+    const resultMsg = `${input} ${[...cleanInput].reverse().join("") === cleanInput ? "is a palindrome." : "is not a palindrome."} `
     const p = document.createElement("p");
     p.innerText = resultMsg;
     resultText.appendChild(p);
