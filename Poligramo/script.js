@@ -10,7 +10,7 @@ const checkPalindrome = input => {
     }
     resultText.replaceChildren();
 
-    const cleanInput = input.replace(/\W/gi, "").toLowerCase();
+    const cleanInput = input.replace(/\[^A-Za-z0-9]/gi, "").toLowerCase();
     const resultMsg = `${input} ${[...cleanInput].reverse().join("") === cleanInput ? "is a palindrome." : "is not a palindrome."} `
     const p = document.createElement("p");
     p.innerText = resultMsg;
