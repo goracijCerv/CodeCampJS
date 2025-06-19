@@ -14,6 +14,7 @@ const checkPalindrome = input => {
     const resultMsg = `${input} ${[...cleanInput].reverse().join("") === cleanInput ? "is a palindrome." : "is not a palindrome."} `
     const p = document.createElement("p");
     p.innerText = resultMsg;
+    p.classList.add("palindrome-result"); // Add this line
     resultText.appendChild(p);
 
 }
