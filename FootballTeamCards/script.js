@@ -202,7 +202,7 @@ const setPlayerCards = (arr = players) => {
         .join("");
 };
 
-//evento que realiza el cambio de las tarjetas  cuando se selecciona una opcion del dropdown
+//evento que realiza el cambio de las tarjetas  cuando se selecciona una opción del dropdown
 playersDropdownList.addEventListener("change", (e) => {
     playerCards.innerHTML = "";
 
