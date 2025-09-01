@@ -1,0 +1,12 @@
+/* style.css */
+
+.bi-bell-fill::before {
+  /* Overwrite the icon's character code */
+  content: "\f1f0"; /* This is the unicode for 'bi-calendar-event-fill' */
+
+  /* Overwrite the color */
+  color: #0d6efd; /* Bootstrap primary blue */
+
+  /* You can even add other properties */
+  font-weight: 600 !important; /* Make it bolder */
+}
