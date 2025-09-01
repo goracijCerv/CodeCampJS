@@ -1,0 +1,179 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #333;
+}
+
+/* Main container */
+body > div:first-child {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-width: 350px;
+  max-width: 500px;
+  width: 100%;
+}
+
+/* Add a title */
+body > div:first-child::before {
+  content: "Roman Numeral Converter";
+  font-size: 24px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Input styling */
+#number {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #fff;
+  text-align: center;
+  font-weight: 500;
+}
+
+#number:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+#number::placeholder {
+  color: #a0aec0;
+  font-weight: 400;
+}
+
+/* Button styling */
+#convert-btn {
+  width: 100%;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#convert-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+#convert-btn:active {
+  transform: translateY(0);
+}
+
+/* Output styling */
+#output {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 25px 35px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #4a5568;
+  min-width: 350px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+#output:not(:empty) {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+}
+
+/* Empty state */
+#output:empty::after {
+  content: "Enter a number to convert";
+  color: #a0aec0;
+  font-weight: 400;
+  font-size: 18px;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  body > div:first-child,
+  #output {
+    min-width: auto;
+    width: 100%;
+    padding: 30px 20px;
+  }
+
+  body > div:first-child::before {
+    font-size: 20px;
+  }
+
+  #number {
+    font-size: 16px;
+    padding: 12px 15px;
+  }
+
+  #convert-btn {
+    font-size: 14px;
+    padding: 12px 25px;
+  }
+
+  #output {
+    font-size: 20px;
+    padding: 20px 25px;
+  }
+}
+
+/* Animation for result display */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#output:not(:empty) {
+  animation: slideIn 0.4s ease-out;
+}
