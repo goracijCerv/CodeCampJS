@@ -49,7 +49,7 @@ const insertionSort = (array) => {
 const sortInputArray = (event) => {
     event.preventDefault();
     const inputValues = [...document.getElementsByClassName("values-dropdown")].map((dropdown) => Number(dropdown.value));
-    const sorted = bubbleSort(array);
+    const sorted = inputValues.sort((a, b) => a - b);
     updateUI(sorted);
 }
 
