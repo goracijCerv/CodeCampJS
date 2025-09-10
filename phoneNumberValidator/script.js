@@ -9,7 +9,7 @@ const clearResults = () => {
 }
 
 const validatePhoneNumber = (phoneNumber) => {
-    const phoneRegex = /(?:1\s?)?(\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}$/gi;
+    const phoneRegex = /^(?:1\s?)?(\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}$/gi;
     return phoneRegex.test(phoneNumber);
 }
 
