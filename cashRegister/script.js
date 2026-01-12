@@ -89,7 +89,7 @@ const checkResults = () => {
 purchaseButton.addEventListener("click", checkResults)
 
 cash.addEventListener("keydown", e => {
-    if (e === "Enter") {
+    if (e.key === "Enter") {
         checkResults()
     }
 });

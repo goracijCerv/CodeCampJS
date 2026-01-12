@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Rpg Monster searcher app</title>
+  </head>
+  <body>
+    <h1>Rpg Monster searcher app</h1>
+    <div>
+      <div class="top-container">
+        <p>Inserta el nombre o id de la criatura</p>
+        <input type="text" id="search-input" />
+        <button id="search-button">Buscar</button>
+
+        <div class="class_name">
+          <span id="creature-name"></span>
+          <span id="creature-id"></span>
+
+          <div class="weight-height">
+            <span id="weight"> </span>
+            <span id="height"></span>
+          </div>
+        </div>
+        <div id="types"></div>
+        <div>
+          <div id="special-attack-name"></div>
+          <div id="special-attack-description"></div>
+        </div>
+      </div>
+
+      <div class="bottom-container">
+        <table>
+          <tbody>
+            <tr>
+              <th>Base</th>
+              <th>Stats</th>
+            </tr>
+            <tr>
+              <td>HP:</td>
+              <td id="hp"></td>
+            </tr>
+            <tr>
+              <td>Attack:</td>
+              <td id="attack"></td>
+            </tr>
+            <tr>
+              <td>Defense:</td>
+              <td id="defense"></td>
+            </tr>
+            <tr>
+              <td>Sp.Attack:</td>
+              <td id="special-attack"></td>
+            </tr>
+            <tr>
+              <td>Sp.Defense:</td>
+              <td id="special-defense"></td>
+            </tr>
+            <tr>
+              <td>Speed:</td>
+              <td id="speed"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
