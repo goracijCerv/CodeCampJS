@@ -23,6 +23,7 @@ const fetchCreature = async (input) => {
 
         const res = await fetch(`https://rpg-creature-api.freecodecamp.rocks/api/creature/${input}`);
         const data = await res.json();
+        containerTypes.innerHTML = ''
         const { id, name, weight, height, special, types, stats } = data
         //display data
         creatureName.textContent = `${name.toUpperCase()}`;
